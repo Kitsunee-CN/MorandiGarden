@@ -672,3 +672,24 @@ pre.CodeMirror-line {
     margin: 0 !important;
     padding: 0 !important;
 }
+
+/* ========== YAML 元数据（Front Matter）样式 ========== */
+/* 文章开头的 --- ... --- 区块 — 暖色卡片，与引用块/代码块区分 */
+#write .md-meta-block {
+    background: #f7f4ef !important;
+    border: 1px dashed #d5d8d0 !important;
+    border-radius: 12px !important;
+    padding: 1rem 1.5rem !important;
+    margin: 0 0 2rem 0 !important;
+    font-family: var(--font-mono) !important;
+    font-size: 0.85rem !important;
+    color: var(--md-char-color) !important;
+    line-height: 1.8 !important;
+}
+
+/* 元数据中的 key: value */
+#write .md-meta-block .md-meta {
+    color: var(--h3-color) !important;
+    font-weight: 500 !important;
+    font-style: normal !important;
+}
