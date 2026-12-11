@@ -2,7 +2,7 @@
 :root {
     /*    颜色系统*/
     --bg-color: #FBFDFB;                /* 背景颜色 */
-    --text-color: #403C3C;              /* 正文颜色 */
+    --text-color: #34443A;              /* 正文颜色 */
     --h1-color: #7A5F52;                /* 一级标题颜色 */
     --h2-color: #506956;                /* 二级标题颜色 */
     --h3-color: #7A6F89;                /* 三级标题颜色 */
@@ -18,6 +18,12 @@
     --table-border-color: #7ea388;      /* 表格边框颜色 */
     --md-char-color: #98948C;           /* Markdown符号颜色 */
     --th-bg-color: #EAF0EB;             /* 表格表头背景颜色 */
+    /* Mermaid 图表颜色 */
+    --main-green: #456B50;
+    --border-color: #C7D8C8;
+    --node-bg: #E8F0E8;
+    --decision-bg: #F3F7F1;
+    --line-color: #9AA99B;
 
     /*    字体系统*/
     --font-main: 'PuHuiTi', 'JetBrains Mono NL', monospace;             /* 主字体（中文+英文） */
@@ -573,6 +579,139 @@ pre.CodeMirror-line {
     margin: 2.5rem 0 !important;
     opacity: 1 !important;
 }
+/* ========== Mermaid 图表 ========== */
+#write .md-diagram {
+    margin: 24px auto;
+    text-align: center;
+    background: inherit;
+    border: none;
+    box-shadow: none;
+}
+
+#write .md-diagram svg {
+    max-width: 100%;
+    height: auto;
+    font-family: "Microsoft YaHei", "Segoe UI", sans-serif !important;
+}
+
+/* 流程图节点、文字和连线 */
+#write .md-diagram .node rect {
+    fill: var(--node-bg) !important;
+    stroke: var(--border-color) !important;
+    stroke-width: 1.4px !important;
+    rx: 20px;
+    ry: 20px;
+}
+
+#write .md-diagram .node ellipse,
+#write .md-diagram .node circle,
+#write .md-diagram .node polygon {
+    fill: var(--node-bg) !important;
+    stroke: var(--border-color) !important;
+    stroke-width: 1.4px !important;
+}
+
+#write .md-diagram .node.decision rect,
+#write .md-diagram .node.decision polygon {
+    fill: var(--decision-bg) !important;
+    stroke: #B9CEBA !important;
+    stroke-width: 1.5px !important;
+    stroke-dasharray: 3 3 !important;
+    rx: 24px !important;
+    ry: 24px !important;
+}
+
+#write .md-diagram .nodeLabel,
+#write .md-diagram .node .label {
+    color: var(--main-green) !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+}
+
+#write .md-diagram .node text {
+    fill: var(--main-green) !important;
+    font-weight: 700 !important;
+}
+
+#write .md-diagram .edgePath .path {
+    stroke: var(--line-color) !important;
+    stroke-width: 1.4px !important;
+}
+
+#write .md-diagram marker path {
+    fill: var(--line-color) !important;
+    stroke: var(--line-color) !important;
+}
+
+#write .md-diagram .edgeLabel {
+    background-color: #FFFFFF !important;
+    color: var(--main-green) !important;
+    font-weight: 600 !important;
+}
+
+/* 时序图：参与者、生命线、消息和注释 */
+#write .md-diagram svg .actor,
+#write .md-diagram svg .messageText,
+#write .md-diagram svg .labelText,
+#write .md-diagram svg .noteText,
+#write .md-diagram svg .loopText {
+    fill: var(--main-green) !important;
+    color: var(--main-green) !important;
+    font-weight: 600 !important;
+}
+
+#write .md-diagram svg rect.actor {
+    fill: var(--node-bg) !important;
+    stroke: var(--border-color) !important;
+    stroke-width: 1.4px !important;
+    rx: 10px;
+    ry: 10px;
+}
+
+#write .md-diagram svg text.actor {
+    fill: var(--main-green) !important;
+    font-weight: 700 !important;
+}
+
+#write .md-diagram svg .actor-line {
+    stroke: #A9B8AA !important;
+    stroke-width: 1.2px !important;
+}
+
+#write .md-diagram svg .messageLine0,
+#write .md-diagram svg .messageLine1 {
+    fill: none !important;
+    stroke: #829A85 !important;
+    stroke-width: 1.4px !important;
+}
+
+#write .md-diagram svg .messageText {
+    fill: var(--main-green) !important;
+    font-size: 14px !important;
+}
+
+#write .md-diagram svg rect.note {
+    fill: var(--decision-bg) !important;
+    stroke: #B9CEBA !important;
+    stroke-width: 1.3px !important;
+    rx: 8px;
+    ry: 8px;
+}
+
+#write .md-diagram svg .loopLine {
+    stroke: #A9BFA9 !important;
+    stroke-width: 1.3px !important;
+}
+
+#write .md-diagram svg .labelBox {
+    fill: var(--node-bg) !important;
+    stroke: var(--border-color) !important;
+}
+
+#write .md-diagram svg rect[class^="activation"] {
+    fill: #D5E3D5 !important;
+    stroke: #A9C2AB !important;
+}
 
 /* ========== Typora 目录（TOC）全局样式 ========== */
 /* 目录容器整体样式 */
@@ -674,7 +813,7 @@ pre.CodeMirror-line {
 }
 
 /* ========== YAML 元数据（Front Matter）样式 ========== */
-/* 文章开头的 --- ... --- 区块 — 暖色卡片，与引用块/代码块区分 */
+/* 文章开头的 --- ... --- 区块，与引用块和代码块区分 */
 #write .md-meta-block {
     background: #f7f4ef !important;
     border: 1px dashed #d5d8d0 !important;
@@ -687,7 +826,6 @@ pre.CodeMirror-line {
     line-height: 1.8 !important;
 }
 
-/* 元数据中的 key: value */
 #write .md-meta-block .md-meta {
     color: var(--h3-color) !important;
     font-weight: 500 !important;
